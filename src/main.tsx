@@ -10,7 +10,7 @@ import {
   Repo,
   RepoContext,
   WebSocketClientAdapter,
-} from "@automerge/react";
+} from "@automerge/automerge-repo-react-hooks";
 import { initial_client_state } from "./grove.ts";
 import { groveToAutomerge } from "./autogrove.ts";
 
@@ -44,5 +44,5 @@ createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <App handle={handle} />
     </StrictMode>
-  </RepoContext.Provider>,
+  </RepoContext.Provider>
 );

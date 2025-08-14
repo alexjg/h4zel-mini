@@ -2,8 +2,8 @@ import {
   type Patch as AmPatch,
   isImmutableString,
   ImmutableString,
-  DocHandle,
-} from "@automerge/react";
+} from "@automerge/automerge";
+import { DocHandle } from "@automerge/automerge-repo";
 import type { patch } from "./grove";
 
 /**
@@ -15,13 +15,13 @@ export type GroveDoc = {
    * A map from (unique) patch ID to the JSON serialization of the patch
    */
   grovePatches: {
-    [patchId: string]: ImmutableString;
+    [patchId: string]: ImmutableString | string;
   };
 };
 
 export function groveToAutomerge(
   patches: patch[],
-  handle: DocHandle<GroveDoc>,
+  handle: DocHandle<GroveDoc>
 ) {
   handle.change((d) => {
     for (const patch of patches) {
@@ -36,7 +36,7 @@ export function groveToAutomerge(
 export function grovePatchesFromDocHandle(doc: DocHandle<GroveDoc>): patch[] {
   const result = [];
   for (const [_patchId, serializedPatch] of Object.entries(
-    doc.doc().grovePatches,
+    doc.doc().grovePatches
   )) {
     try {
       const patch = JSON.parse(serializedPatch.toString());
@@ -78,9 +78,9 @@ export function amPatchToGrovePatch(amPatch: AmPatch): patch | undefined {
     typeof amPatch.path[1] === "string"
   ) {
     // const patchId = amPatch.path[1];
-    if (!isImmutableString(amPatch.value)) {
+    /*if (!isImmutableString(amPatch.value)) {
       throw new Error("patches should be an ImmutableString");
-    }
+    }*/
     const patch = JSON.parse(amPatch.value.val);
     return patch;
   }

@@ -9,7 +9,7 @@ import {
   string_of_state,
 } from "./grove";
 import type { action } from "./grove";
-import { ImmutableString, DocHandle } from "@automerge/react";
+import { ImmutableString, DocHandle } from "@automerge/automerge-repo";
 import {
   amPatchToGrovePatch,
   grovePatchesFromDocHandle,
@@ -22,7 +22,7 @@ function App({ handle }: { handle: DocHandle<GroveDoc> }) {
   // than useState as useState is designed for immutable values
   const stateRef = useRef(initialState);
   const [renderedState, setRenderedState] = useState(
-    string_of_state(initialState),
+    string_of_state(initialState)
   );
 
   // useCallback so that we can declare applyAction as a dependency of the
@@ -44,7 +44,7 @@ function App({ handle }: { handle: DocHandle<GroveDoc> }) {
       });
       setRenderedState(string_of_state(stateRef.current));
     },
-    [handle, stateRef],
+    [handle, stateRef]
   );
 
   handle.on("change", ({ patches }) => {
